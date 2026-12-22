@@ -3,8 +3,9 @@
 #include <ctime>
 int main()
 {
-	setlocale(LC_ALL, "RU_ru");
+    setlocale(LC_ALL, "RU_ru");
 
+<<<<<<< HEAD
 	srand(time(0));
 
 	int min = 0;
@@ -37,3 +38,33 @@ int main()
 
 	return 0;
 }
+=======
+    int arr[ELEMENTS_COUNT];
+
+    int sum = 0;
+
+    for (size_t i = 0; i < ELEMENTS_COUNT; ++i)
+    {
+        std::cout << "arr[" << i << "]: ";
+        std::cin >> arr[i];
+    }
+
+    for (const auto &num : arr)
+    {
+        sum += num;
+    }
+
+    std::cout << "Конечный массив: " << "\n";
+
+    for (size_t i = 0; i < ELEMENTS_COUNT; ++i)
+    {
+        std::cout << i << ": " << arr[i] << "\n";
+    }
+
+    std::cout << "Сумма всех элементов: " << sum << "\n";
+
+    std::cout.flush();
+
+    return 0;
+}
+>>>>>>> ab858d8a0abe7212e75d585d0ff5c599ae2dfbcd
