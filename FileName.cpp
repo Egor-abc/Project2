@@ -1,34 +1,39 @@
 #include <iostream>
-constexpr size_t ELEMENTS_COUNT = 5;
+#include <cstdlib>
+#include <ctime>
 int main()
 {
 	setlocale(LC_ALL, "RU_ru");
 
-	int arr[ELEMENTS_COUNT];
+	srand(time(0));
 
-	int sum = 0;
+	int min = 0;
+	int max = 0;
+	int elements = 0;
 
-	for (size_t i = 0; i < ELEMENTS_COUNT; ++i)
+	std::cout << "Введите минимальное число: ";
+	std::cin >> min;
+
+	std::cout << "Введите максимальное число: ";
+	std::cin >> max;
+
+	std::cout << "Введите размер массива: ";
+	std::cin >> elements;
+
+	int *arr = new int[elements];
+
+	const auto get_random_number = [&min, &max]() { return rand() % (max - min + 1) + min; };
+
+	for (int i = 0; i < elements; ++i)
 	{
-		std::cout << "arr[" << i << "]: ";
-		std::cin >> arr[i];
+		arr[i] = get_random_number();
+		if (arr[i] < 0) arr[i] = 0;
+		std::cout << arr[i] << " ";
 	}
-
-	for (const auto &num : arr)
-	{
-		sum += num;
-	}
-	
-	std::cout << "Конечный массив: " << "\n";
-
-	for (size_t i = 0; i < ELEMENTS_COUNT; ++i)
-	{
-		std::cout << i << ": " << arr[i] << "\n";
-	}
-	
-	std::cout << "Сумма всех элементов: " << sum << "\n";
 
 	std::cout.flush();
+
+	delete[] arr;
 
 	return 0;
 }
